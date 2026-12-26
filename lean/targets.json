@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-105451-B12E-ShannonDistinctLineSumsCoverage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "94f3c6e046bc2a865642d457bb61b3aa96934a112e26a7b0fb82eff086f884d5",
+      "source": {
+        "revision": "e89216359568ee096ea53bcadecbe401c4fb31ff",
+        "path": "README.md",
+        "sha256": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, conjecture about all positive integers.",
+        "prior_credit": "Scott R. Shannon proposed the conjecture in July 2026. Sudharsan Rajendiran recorded a Lean statement in Open Math Agents. The reduction by stjordanis establishes properties of the rule and leaves two hypotheses."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every positive integer occur at least once? Equivalently, for every integer $m\\ge1$, is there an index $n\\ge1$ with $a(n)=m$?",
+          "title": "Does Shannon’s spiral with distinct row and column sums reach every positive integer",
+          "value": "The construction allows repetitions. Existence of a legal move at every stage leaves the range of the sequence undetermined."
+        },
+        "zh": {
+          "statement": "每个正整数都会至少出现一次吗？也就是说，对任意整数 $m\\ge1$，是否都存在下标 $n\\ge1$ 使 $a(n)=m$？",
+          "title": "Shannon 行列和互异螺旋能否取遍所有正整数",
+          "value": "这种填法允许重复。即使每一步都有合法的选择，仍需确定数列能取到哪些值。"
+        }
+      }
+    }
+  }
 }
