@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "94f3c6e046bc2a865642d457bb61b3aa96934a112e26a7b0fb82eff086f884d5",
-      "source": {
-        "revision": "e89216359568ee096ea53bcadecbe401c4fb31ff",
-        "path": "README.md",
-        "sha256": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, conjecture about all positive integers.",
-        "prior_credit": "Scott R. Shannon proposed the conjecture in July 2026. Sudharsan Rajendiran recorded a Lean statement in Open Math Agents. The reduction by stjordanis establishes properties of the rule and leaves two hypotheses."
-      },
       "reading": {
         "en": {
           "statement": "Does every positive integer occur at least once? Equivalently, for every integer $m\\ge1$, is there an index $n\\ge1$ with $a(n)=m$?",
@@ -35,7 +23,43 @@
           "title": "Shannon 行列和互异螺旋能否取遍所有正整数",
           "value": "这种填法允许重复。即使每一步都有合法的选择，仍需确定数列能取到哪些值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first cell is fixed. The test starts at index one in the zero-based sequence and has no upper bound. Values must be positive. One occurrence is sufficient, with no requirement of uniqueness or recurrence.",
+        "correspondence": {
+          "conclusion": "Every positive integer occurs somewhere on the infinite greedy spiral.",
+          "correspondence": "The first i runs contain at least i steps. Taking exactly i steps locates the next cell. For each trial the two projections list occupied coordinates once each, then add values on those lines including the trial. Absence of duplicates in the combined totals tests all pairs. Requiring the chosen entry to pass and to be no larger than any passing trial fixes each constrained entry from the preceding ones. The seed is exempt from the test.",
+          "definitions": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+          "hypotheses": "Write $a(1)=1$ at the origin of the square grid. Move right, up, left and down cyclically, walking $1,1,2,2,3,3,\\ldots$ cells on successive runs. At each new cell choose the least positive integer for which, after placing it, all occupied row totals and all occupied column totals together are pairwise distinct. Each occupied line contributes one sum of its filled cells. Update both affected totals simultaneously. Entries may repeat. The test begins with $a(2)$.",
+          "reviewer": "site-review-Gw-LyKeAU0ZjCBoyTFqCUH4jZVWvjx03KydABvK-S9M",
+          "scope": "The first cell is fixed. The test starts at index one in the zero-based sequence and has no upper bound. Values must be positive. One occurrence is sufficient, with no requirement of uniqueness or recurrence.",
+          "source_statement": "Does every positive integer occur at least once? Equivalently, for every integer $m\\ge1$, is there an index $n\\ge1$ with $a(n)=m$?"
+        },
+        "dependencies": "Natural and integer arithmetic, lists, sums, coordinate projections, equality and order.",
+        "domains": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+        "evidence": {
+          "audit_sha256": "2aa87696add87928d7e4262daccfdbc756a5ac2a815411e7f3a26b7c8064fde2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1e2e04c9639364863b6261438c186662e8018a10d47fa2ce42099f4eb0011d7"
+        },
+        "nonvacuity": "The first three entries are one, two and two. The unconditional prefix invariants of stjordanis ensure an admissible continuation at every stage. Existence is explicit in the statement.",
+        "preparer": "site-publication-e89216359568ee096ea53bcadecbe401c4fb31ff",
+        "reviewer": "site-review-Gw-LyKeAU0ZjCBoyTFqCUH4jZVWvjx03KydABvK-S9M",
+        "source_sha256": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f",
+        "target_digest": "94f3c6e046bc2a865642d457bb61b3aa96934a112e26a7b0fb82eff086f884d5"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, conjecture about all positive integers.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon proposed the conjecture in July 2026. Sudharsan Rajendiran recorded a Lean statement in Open Math Agents. The reduction by stjordanis establishes properties of the rule and leaves two hypotheses.",
+        "revision": "e89216359568ee096ea53bcadecbe401c4fb31ff",
+        "sha256": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f"
+      },
+      "state": "ready",
+      "target_digest": "94f3c6e046bc2a865642d457bb61b3aa96934a112e26a7b0fb82eff086f884d5"
     }
   }
 }
