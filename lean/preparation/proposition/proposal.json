@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 1",
+      "id": "seed",
+      "lean_fragment": "a 0 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "on a square spiral",
+      "id": "walk",
+      "lean_fragment": "(steps.take i).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "square spiral",
+      "id": "turn",
+      "lean_fragment": "List.replicate (k / 2 + 1) d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each row and column",
+      "id": "lines",
+      "lean_fragment": "(cells.map line).dedup.map",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sums of the numbers",
+      "id": "sum",
+      "lean_fragment": "((cells.filter fun i => line i == h).map a).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each row",
+      "id": "row",
+      "lean_fragment": "shannonTotals Prod.snd b (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "column is distinct",
+      "id": "column",
+      "lean_fragment": "shannonTotals Prod.fst b (i + 1)).Nodup",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "resulting sums",
+      "id": "new",
+      "lean_fragment": "if j = i then m else a j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positive number",
+      "id": "positive",
+      "lean_fragment": "0 < m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest positive number",
+      "id": "least",
+      "lean_fragment": "shannonFits a i (a i) ∧ ∀ m : ℕ, shannonFits a i m → a i ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for n > 1",
+      "id": "step",
+      "lean_fragment": "∀ i : ℕ, 0 < i → shannonStep a i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all positive numbers eventually appear",
+      "id": "all",
+      "lean_fragment": "∀ m : ℕ, 0 < m → ∃ i : ℕ, a i = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e89216359568ee096ea53bcadecbe401c4fb31ff",
+  "reading": {
+    "en": {
+      "contribution": "The construction allows repetitions. Existence of a legal move at every stage leaves the range of the sequence undetermined.",
+      "credit": "Scott R. Shannon proposed the conjecture in July 2026. Sudharsan Rajendiran recorded a Lean statement in Open Math Agents. The reduction by stjordanis establishes properties of the rule and leaves two hypotheses.",
+      "motivation": "One small value is missing even after ten million steps. Must it and every other positive integer eventually appear?",
+      "statement": "Does every positive integer occur at least once? Equivalently, for every integer $m\\ge1$, is there an index $n\\ge1$ with $a(n)=m$?",
+      "title": "Does Shannon’s spiral with distinct row and column sums reach every positive integer"
+    },
+    "zh": {
+      "contribution": "这种填法允许重复。即使每一步都有合法的选择，仍需确定数列能取到哪些值。",
+      "credit": "Scott R. Shannon 于 2026 年 7 月提出猜想。Sudharsan Rajendiran 在 Open Math Agents 中写出命题，stjordanis 的归约确立了填数规则的一些性质，仍有两个前提待解决。",
+      "motivation": "走完一千万步仍缺少一个不大的正整数。它和所有其他正整数最终都会出现吗？",
+      "statement": "每个正整数都会至少出现一次吗？也就是说，对任意整数 $m\\ge1$，是否都存在下标 $n\\ge1$ 使 $a(n)=m$？",
+      "title": "Shannon 行列和互异螺旋能否取遍所有正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-105451-B12E-ShannonDistinctLineSumsCoverage",
+  "review_scope": {
+    "boundary_cases": "The first cell is fixed. The test starts at index one in the zero-based sequence and has no upper bound. Values must be positive. One occurrence is sufficient, with no requirement of uniqueness or recurrence.",
+    "correspondence": {
+      "conclusion": "Every positive integer occurs somewhere on the infinite greedy spiral.",
+      "correspondence": "The first i runs contain at least i steps. Taking exactly i steps locates the next cell. For each trial the two projections list occupied coordinates once each, then add values on those lines including the trial. Absence of duplicates in the combined totals tests all pairs. Requiring the chosen entry to pass and to be no larger than any passing trial fixes each constrained entry from the preceding ones. The seed is exempt from the test.",
+      "definitions": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+      "hypotheses": "Write $a(1)=1$ at the origin of the square grid. Move right, up, left and down cyclically, walking $1,1,2,2,3,3,\\ldots$ cells on successive runs. At each new cell choose the least positive integer for which, after placing it, all occupied row totals and all occupied column totals together are pairwise distinct. Each occupied line contributes one sum of its filled cells. Update both affected totals simultaneously. Entries may repeat. The test begins with $a(2)$.",
+      "reviewer": "site-review-Gw-LyKeAU0ZjCBoyTFqCUH4jZVWvjx03KydABvK-S9M",
+      "scope": "The first cell is fixed. The test starts at index one in the zero-based sequence and has no upper bound. Values must be positive. One occurrence is sufficient, with no requirement of uniqueness or recurrence.",
+      "source_statement": "Does every positive integer occur at least once? Equivalently, for every integer $m\\ge1$, is there an index $n\\ge1$ with $a(n)=m$?"
+    },
+    "dependencies": "Natural and integer arithmetic, lists, sums, coordinate projections, equality and order.",
+    "domains": "Square grid coordinates are integers. Sequence positions in the declaration start at zero, one less than the printed index. Cell entries are positive natural numbers and repetitions are permitted.",
+    "nonvacuity": "The first three entries are one, two and two. The unconditional prefix invariants of stjordanis ensure an admissible continuation at every stage. Existence is explicit in the statement.",
+    "preparer": "site-publication-e89216359568ee096ea53bcadecbe401c4fb31ff",
+    "reviewer": "site-review-Gw-LyKeAU0ZjCBoyTFqCUH4jZVWvjx03KydABvK-S9M",
+    "source_sha256": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f",
+    "target_digest": "94f3c6e046bc2a865642d457bb61b3aa96934a112e26a7b0fb82eff086f884d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A398149, revision fifteen, lines five and six, conjecture about all positive integers.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon proposed the conjecture in July 2026. Sudharsan Rajendiran recorded a Lean statement in Open Math Agents. The reduction by stjordanis establishes properties of the rule and leaves two hypotheses.",
+    "revision": "e89216359568ee096ea53bcadecbe401c4fb31ff",
+    "sha256": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f"
+  },
+  "source_digest": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f",
+  "sources": {
+    "README.md": {
+      "sha256": "f264eaf74affd34f31da22b309d6b4cbe170afdb94ffff3c542d7b9ed3aa0e2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Dedup\nimport Mathlib.Algebra.BigOperators.Group.List.Defs\nimport Mathlib.Algebra.Group.Prod\nimport Mathlib.Algebra.Group.Int.Defs\n\ndef shannonCell (i : ℕ) : ℤ × ℤ :=\n  let steps := (List.range i).flatMap fun k =>\n    let d : ℤ × ℤ := match k % 4 with\n      | 0 => (1, 0)\n      | 1 => (0, 1)\n      | 2 => (-1, 0)\n      | _ => (0, -1)\n    List.replicate (k / 2 + 1) d\n  (steps.take i).sum\n\ndef shannonTotals (coord : (ℤ × ℤ) → ℤ) (a : ℕ → ℕ) (n : ℕ) : List ℕ :=\n  let line := fun i => coord (shannonCell i)\n  let cells := List.range n\n  (cells.map line).dedup.map fun h =>\n    ((cells.filter fun i => line i == h).map a).sum\n\ndef shannonFits (a : ℕ → ℕ) (i m : ℕ) : Prop :=\n  let b := fun j => if j = i then m else a j\n  0 < m ∧ (shannonTotals Prod.snd b (i + 1) ++\n    shannonTotals Prod.fst b (i + 1)).Nodup\n\ndef shannonStep (a : ℕ → ℕ) (i : ℕ) : Prop :=\n  shannonFits a i (a i) ∧ ∀ m : ℕ, shannonFits a i m → a i ≤ m\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, a 0 = 1 ∧\n    (∀ i : ℕ, 0 < i → shannonStep a i) ∧\n    ∀ m : ℕ, 0 < m → ∃ i : ℕ, a i = m\n",
+    "state": "preparing",
+    "target_digest": "94f3c6e046bc2a865642d457bb61b3aa96934a112e26a7b0fb82eff086f884d5"
+  },
+  "target_id": "proposition"
+}
